@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12m</title>
+  <style>
+    *{
+      font-weight: 600;
+      font-family: arial;
+    }
+    .timer-show{
+      border: 2px solid black;
+      border-radius: 5px;
+      background-color: gray;
+      width: 100px;
+      height: 25px;
+      color: white;
+      font-size: 1.5em;
+      text-align: center;
+      padding: 12px;
+      margin-bottom: 10px;
+      margin-left: 60px;
+    }
+    .btn{
+      border: none;
+      padding: 8px 14px;
+    }
+    .btn.class-name{
+      background-color: black;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <p class=" timer-show js-timer-show">0: 0: 0</p>
+  <button class="btn start-timer">Start Timer</button>
+  <button class="btn js-stop-timer">stop Timer</button>
+  <button class="btn js-reset-timer">Reset</button>
+
+  <script>
+    const timerShow = document.querySelector('.js-timer-show');
+    const startTimer = document.querySelector('.start-timer');
+    const stopTimer = document.querySelector('.js-stop-timer');
+    const resetTimer = document.querySelector('.js-reset-timer');
+
+    const buttons = document.querySelectorAll('.btn');
+
+    const clock = JSON.parse(localStorage.getItem('timer')) || {
+      seconds: 0,
+      minutes: 0,
+      hours: 0
+    }
+
+    let intervalId;
+
+    startTimer.addEventListener('click', () => {
+
+      intervalId = setInterval(() => {
+        clock.seconds++;
+
+        if(clock.seconds === 60){
+          clock.seconds = 0;
+          clock.minutes++;
+        }
+        if(clock.minutes === 60){
+          clock.minutes = 0;
+          clock.hours++;
+        }
+
+        timerShow.textContent = `${clock.hours}: ${clock.minutes}: ${clock.seconds}`;
+      }, 1000);
+
+      saveToLocal();
+    });
+
+    stopTimer.addEventListener('click', () => {
+      clearInterval(intervalId);
+      saveToLocal();
+    });
+    
+    resetTimer.addEventListener('click', ()=> {
+      for(let key in clock){
+        clock[key] = 0
+      }
+      timerShow.textContent = timerShow.textContent = `${clock.hours}: ${clock.minutes}: ${clock.seconds}`;
+
+      clearInterval(intervalId);
+      saveToLocal();
+    });
+
+    buttons.forEach(button => {
+    button.addEventListener('click', function () {
+
+      // Remove class from ALL buttons
+      buttons.forEach(button => {
+        button.classList.remove('class-name');
+      });
+
+      // Add class to the clicked button
+      this.classList.add('class-name');
+    });
+  });
+
+    function saveToLocal() {
+      localStorage.setItem('timer', JSON.stringify(clock));
+    }
+  </script>
+
+</body>
+</html>

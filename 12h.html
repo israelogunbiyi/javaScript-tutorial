@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12h</title>
+</head>
+<body>
+  <button class="add-btn">Add to Cart</button>
+  <button class="btn remove-btn">Remove from Cart</button>
+  <p class="cart-result"></p>
+  
+  <script>
+    const addBtn = document.querySelector('.add-btn');
+    const removeBtn = document.querySelector('.remove-btn');
+    const cartDisplay = document.querySelector('.cart-result');
+
+
+
+let count = JSON.parse(localStorage.getItem('count')) || 0;
+let timeoutId;
+
+// show cart status when page loads
+updateCartDisplay();
+
+addBtn.addEventListener('click', () => {
+  count++;
+  showTemporaryMessage(`${count} item(s) added.`);
+});
+
+removeBtn.addEventListener('click', () => {
+  if (count === 0) {
+    cartDisplay.textContent = 'Cart is already empty';
+    return;
+  }
+
+  count--;
+  showTemporaryMessage('An item has been removed.');
+});
+
+function showTemporaryMessage(message) {
+  cartDisplay.textContent = message;
+
+  clearTimeout(timeoutId);
+  timeoutId = setTimeout(() => {
+    updateCartDisplay();
+  }, 1000);
+
+  saveToLocal();
+}
+
+function updateCartDisplay() {
+  cartDisplay.textContent =
+    count > 0 ? `Cart quantity: ${count}` : 'Please add to Cart';
+}
+
+function saveToLocal() {
+  localStorage.setItem('count', JSON.stringify(count));
+}
+  </script>
+</body>
+</html>

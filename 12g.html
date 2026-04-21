@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12g</title>
+</head>
+<body>
+  <button class="start-btn">Start</button>
+
+  <script>
+    const startBtn = document.querySelector('.start-btn');
+
+    startBtn.addEventListener('click', () => {
+      startBtn.st.toggle('active');
+      if(startBtn.st.contains('active')){
+        startBtn.textContent = 'Stop';
+      } else {
+        startBtn.textContent = 'Start';
+      }
+    })
+
+    // arrays + loop -> adding 2 to each number in the array
+
+    const numbers = [2, 4, 6, 8];
+
+    let cal = []
+    for(let i = 0; i < numbers.length; i++){
+      const number = numbers[i] + 2;
+      cal.push(number);
+    }
+    console.log(cal);
+
+    // using forEach()
+    let calc = []
+    numbers.forEach(number => {
+      number += 2
+      calc.push(number);
+    });
+    console.log(calc);
+
+    // Removing at least two eggs from the array
+    let removeTwoEggs = [];
+    let removeEggs = 0;
+
+    const foods = ['egg', 'apple', 'egg', 'egg', 'ham'];
+    // for(let i = 0; i < foods.length; i++){
+
+    //   const food = foods[i];
+    //   if(food === 'egg' && removeEggs < 2){
+    //     removeEggs++
+    //     continue;
+    //   }
+    //   removeTwoEggs.push(food);
+    // }
+    // console.log(removeTwoEggs);
+
+    // using forEach
+    foods.forEach(food => {
+      if(food === 'egg' && removeEggs < 2){
+        removeEggs++
+        return;
+      }
+      removeTwoEggs.push(food);
+    });
+    console.log(removeTwoEggs);
+
+    for(let i = 1; i <= 10; i++){
+      if(i === 5){
+        continue;
+        i++
+      }
+      if(i === 8){
+        break
+      }
+      console.log(i);
+    }
+  </script>
+</body>
+</html>

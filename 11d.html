@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11d</title>
+</head>
+<body>
+  
+  <script>
+    // level 1 -Basic arrays and loops
+    // const fruits = ['apple', 'banana', 'mango', 'ornage'];
+    // for(let i = 0; i < fruits.length; i++){
+    //   const fruit = fruits[i];
+    //   console.log(fruit);
+    // }
+
+    // add a Number to Each item in the array - create a function for this problem
+    // let newArray = [];
+    // function addNumber(array, num){
+    //   for(let i = 0; i < array.length; i++){
+    //     const value = array[i] + num
+    //     newArray.push(value);
+    //   }
+    //   console.log(newArray);
+    // }
+    // addNumber([1, 2, 3,], 5);
+
+    function addNumber(array, num) {
+    const newArray = array.map(element => element + num);
+      console.log(newArray);
+    }
+
+    addNumber([1, 2, 3], 5);
+        
+
+    // // multiply each number by 2
+    // let array2 = [];
+    // const numbers = [2, 4, 6, 8];
+    // for(let i = 0; i < numbers.length; i++){
+    //   const number = numbers[i] * 2
+    //   array2.push(number)
+    // }
+    // console.log(array2);
+
+    // // a new array that stores the length of the values in an array
+    // const words = ['hello', 'good', 'javascript'];
+    // let wordLength = [];
+    // for(let i = 0; i < words.length; i++){
+    //   const word = words[i].length;
+    //   wordLength.push(word);
+    // }
+    // console.log(wordLength);
+
+    // // Find the total sum of the total
+    // const allNumbers = [1, 2, 3, 4, 5];
+    // let totalSum = 0;
+    // for(let i = 0; i < allNumbers.length; i++){
+    //   const allNumber = allNumbers[i];
+    //   totalSum += allNumber;
+    // }
+    // console.log(totalSum);
+
+    // // count item in Array
+    // const colors = ['red', 'blue', 'green', 'yellow'];
+    // let color = 0;
+    // for(let i = 0; i < colors.length; i++){
+    //  const colorIndex =  colors[i];
+    //  color++
+    // }
+    // console.log(color); 
+
+    // // convert words to upperCase
+    // let capitalise = [];
+    // const animals = ['dog', 'cat', 'lion'];
+    // for(let i = 0; i < animals.length; i++){
+    //   const animal = animals[i];
+    //   const upperCase = animal.toUpperCase();
+    //   capitalise.push(upperCase);
+    // }
+    // console.log(capitalise);
+
+    // // array + loop + if-statement
+    // const nums = [5, 12, 8, 20, 3];
+    // let greaterNum = [];
+    // for(let i = 0; i < nums.length; i++){
+    //   const num = nums[i];
+    //   if(num > 10){
+    //     greaterNum.push(num);
+    //   }
+    // }
+    // console.log(greaterNum);
+
+    // // count Even numbers
+    // const setNum = [1, 2, 3, 4, 5, 6];
+    // let evenNums = 0;
+    // let evens = []
+    // for(let i = 0; i < setNum.length; i++){
+    //   const number = setNum[i];
+    //   if(number % 2 === 0){
+    //     evenNums++;
+    //     evens.push(number);
+    //   }
+    // }
+    // console.log(evenNums);
+    // console.log(evens);
+
+    // // finding the largest number
+    // let largestNum = 0;
+    // const numerics = [10, 3, 55, 23, 8];
+    // for(let i = 0; i < numerics.length; i++){
+    //   const numeric = numerics[i];
+    //   if(numeric > 50){
+    //     largestNum += numeric
+    //   }
+    // }
+    // console.log(largestNum);
+
+    // // remove negative numbers
+    // let accumValue = [];
+    // function removeNegative(numbers){
+    //   for(let i = 0; i < numbers.length; i++){
+    //     const number = numbers[i];
+    //     if(number > 0){
+    //       accumValue.push(number) ;
+    //     }
+    //   }
+    //   console.log(accumValue);
+    // }
+    // removeNegative([3, -2, 5, 8, 7]);
+  </script>
+</body>
+</html>

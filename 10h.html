@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM projects</title>
+  <style>
+    body{
+      font-family: arial;
+    }
+
+    .subscribe-btn{
+      border: none;
+      background-color: black;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 30px;
+    }
+    .is-subscribe{
+      background-color: rgb(240, 240, 240);
+      color: black;
+    }
+    .cost-input{
+      font-size: 15px;
+      padding: 10px 10px;
+    }
+    .calculate-{
+      background-color: green;
+      color: white;
+      border: none;
+      font-size: 15px;
+      padding: 12px 15px;
+      cursor: pointer;
+    }
+    .js-result.red{
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+  <p>YouTube Subscribe </p>
+  < class="js-subscribe- subscribe-btn" onclick="
+    subscribe()
+  ">
+    Subscribe
+  </>
+
+  <p>Amazon Shipping Calculator</p>
+  <input type="text" name="" id="" placeholder="Cost of order" 
+   class="js-inputNum cost-input" onkeydown="
+  //  handleInputKeydown(event)
+   ">
+  < class="js-calculateBtn calculate-">Calculate</>
+  <p class="js-result"></p>
+  
+  <script>
+    function subscribe(){
+      const Element = document.querySelector('.js-subscribe-');
+
+      if(Element.innerText === 'Subscribe'){
+        Element.innerHTML = 'Subscribed';
+        Element.classList.add('is-subscribe');
+      } else {
+        Element.innerHTML = 'Subscribe';
+        Element.classList.remove('is-subscribe');
+      }
+    }
+
+    const inputElement = document.querySelector('.js-inputNum');
+    const result = document.querySelector('.js-result');
+    const calculateBtn = document.querySelector('.js-calculateBtn');
+
+    // function handleInputKeydown(event){
+    //   if(event.key === 'Enter'){
+    //     calculateTotal()
+    //   }
+    // }
+
+    //  function calculateTotal(){
+    //   inputNum = Number(inputElement.value);
+    //   if (inputNum < 40) {  
+    //   inputNum += 10;
+    //   } 
+    //   result.textContent = `$${inputNum}`;
+    // }
+
+    calculateBtn.addEventListener('click', calculate);
+    inputElement.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        calculate();
+      }
+  });
+
+     function calculate() {
+    let inputNum = Number(inputElement.value);
+
+    // if (inputNum < 40) {
+    //   inputNum += 10;
+    // }
+
+    // result.textContent = `$${inputNum}`;
+
+    if(inputNum < 40 && inputNum === 0){
+      inputNum += 10;
+      result.textContent = `$${inputNum}`;
+    } else{
+      result.st.toggle('red')
+      result.textContent = `Error: cost cannot be less than $0`;
+    }
+  }
+
+  // calculateBtn.onclick = calculate;
+
+  // inputElement.addEventListener('keydown', (event) => {
+  //   if (event.key === 'Enter') {
+  //     calculate();
+  //   }
+  // });
+
+
+  </script>
+</body>
+</html>

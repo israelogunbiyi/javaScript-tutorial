@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12j</title>
+</head>
+<body>
+  <button class="start-btn">Start</button>
+  <button class="cancel-btn">Cancel</button>
+
+  <script>
+    const start = document.querySelector('.start-btn');
+    const cancel =document.querySelector('.cancel-btn');
+    
+    let cancelTimeout;
+    start.addEventListener('click', () => {
+      start.textContent = 'Processing...';
+
+      cancelTimeout = setTimeout(() => {
+        start.textContent = 'Done';
+      }, 4000)
+    })
+
+    cancel.addEventListener('click', () => {
+      clearTimeout(cancelTimeout);
+    })
+
+    // simple counter
+    let counter = 0
+    let clearCounter;
+    clearCounter = setInterval(() => {
+      console.log(counter);
+      
+      counter++
+
+      if(counter === 10){
+        clearInterval(clearCounter);
+      }
+
+      
+    }, 1000); 
+  </script>
+</body>
+</html>

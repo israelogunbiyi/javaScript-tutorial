@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11b</title>
+</head>
+<body>
+  
+  <script>
+    // const nums = [1, 2, 3];
+    // let increaseBy1 = [];
+    // for(let i = 0; i < nums.length; i++){
+    //   const num = nums[i]
+    //    increaseBy1.push(num + 1)
+    // }
+    // console.log(increaseBy1);
+
+    // function addOne(array){
+    //   let increaseBy1 = [];
+    //   for(let i = 0; i < array.length; i++){
+    //   const num = array[i]
+    //   increaseBy1.push(num + 1)
+    //   }
+    //   console.log(increaseBy1);
+    // }
+    // addOne([1, 2, 3]);
+    // addOne([-2, -1, 0, 99]);
+
+    
+    // function addNum(array, num){
+    //   let addEach = []
+    //   for(let i = 0; i < array.length; i++){
+    //    const add = array[i] + num;
+    //     addEach.push(add)
+    //   }
+    //   console.log(addEach);
+    // }
+    // addNum([1, 2, 3], 2);
+    // addNum([1, 2, 3], 3);
+    // addNum([-2,-1, 0, 99], 2);
+
+
+    // function addArray(array1, array2){
+    //   const atIndexValue = [];
+    //   for(let i = 0; i < array1.length; i++){
+    //     atIndexValue.push(array1[i] + array2[i]);
+    //   }
+    //   console.log(atIndexValue);
+    // }
+
+    // addArray([1, 1, 2], [1, 1, 3]);
+    // addArray([1, 2, 3], [4, 5, 6]);
+
+
+    // to check how many number is greater zero
+    // function countPositive(nums){
+    //   let solution = 0;
+    //   for(let i = 0; i < nums.length; i++){
+    //     if(nums[i] > 0){
+    //       solution++
+    //     }
+    //   }
+    //   console.log(solution);
+    // }
+    // countPositive([1, -3, 5]);
+    // countPositive([-2, 3, -5, 7, 10]);
+
+
+    function countPositive(nums){
+      let solution = 0;
+      nums.forEach(element => {
+          solution++
+        if(element > 0){
+          return element
+        }
+        console.log(solution);
+      });
+    }
+    countPositive([1, -3, 5]);
+    countPositive([-2, 3, -5, 7, 10]);
+
+
+    
+  </script>
+</body>
+</html>

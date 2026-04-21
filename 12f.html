@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12f</title>
+</head>
+<body>
+  <button class="start-btn">Start</button>
+  <br><br>
+  
+  <button class="add-btn">Add to Cart</button>
+  <p class="display"></p>
+  <br><br>
+
+  <script>
+    const startBtn = document.querySelector('.start-btn');
+
+    // button when clicked, display processing, and after 2s, change to Done
+    startBtn.addEventListener('click', () => {
+      startBtn.textContent = 'Processing...';
+
+      setTimeout(() => {
+        startBtn.textContent = 'Done';
+      }, 2000);
+
+      // setTimeout(() => {
+      //   startBtn.textContent = 'Start';
+      // }, 4000);
+    });
+
+    const addBtn = document.querySelector('.add-btn');
+    const display = document.querySelector('.display');
+
+    let timeoutId;
+
+    addBtn.addEventListener('click', () => {
+      display.textContent = 'Added';
+
+      clearTimeout(timeoutId);
+
+      timeoutId = setTimeout(() => {
+        display.textContent = '';
+      }, 2000);
+    })
+  </script>
+</body>
+</html>

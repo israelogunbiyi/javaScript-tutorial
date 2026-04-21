@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07-cart-quatity</title>
+</head>
+<body>
+  <button onclick="
+    console.log(`Cart quantity: ${cartQuantity}`);
+    ">Show Quantity</button>
+
+  <button id="add-btn" onclick="
+    updateCartQuantity(1)
+  ">Add to Cart</button>
+
+  <button id="plus-2" onclick="
+   updateCartQuantity(2)
+  ">+2</button>
+
+  <button id="plus-2" onclick="
+   updateCartQuantity(-2)
+  ">-2</button>
+
+
+  <button id="plus-3" onclick="
+    updateCartQuantity(3)
+  ">+3</button>
+  <button id="plus-3" onclick="
+    updateCartQuantity(-3)
+  ">-3</button>
+
+  <button id="plus-3" onclick="
+    updateCartQuantity(4)
+  ">+4</button>
+
+  <button id="plus-3" onclick="
+    updateCartQuantity(5)
+  ">+5</button>
+
+  <button id="reset-btn" onclick="
+    cartQuantity = 0;
+    console.log('Cart was reset')
+    console.log(`Cart quantity: ${cartQuantity}`);
+  ">Reset Cart</button>
+
+  <button id="reset-btn" onclick="
+    updateCartQuantity(-1)
+  ">Remove from cart</button>
+  <script>
+
+    let cartQuantity = 0;
+    function updateCartQuantity(change){
+      if(cartQuantity + change > 10){
+      alert('Cart is full')
+      } else{
+        cartQuantity++;
+        console.log(`Cart quantity: ${cartQuantity}`);
+      }
+      if (cartQuantity + change < 0){
+        alert('The cart is full');
+        return;
+      }
+        cartQuantity += change;
+        console.log(`Cart quantity: ${cartQuantity}`);
+    }
+  </script>
+</body>
+</html>

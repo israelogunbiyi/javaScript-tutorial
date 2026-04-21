@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>adding to cart demo</title>
+  <style>
+    .structure{
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    .dummy-cart{
+      width: 70px;
+      height: 70px;
+      background-color: black;
+      border-radius: 50%;
+      position: relative;
+    }
+    .js-item-num.active{
+      font-size: 15px;
+      font-family: arial;
+      font-weight: 600;
+      color: white;
+      background-color: red;
+      width: 20px;
+      height: 15px;
+      text-align: center;
+      padding: 3px 3px;
+      border-radius: 50%;
+      position: absolute;
+      top: -18px;
+      right: -3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="structure">
+    <div>
+      <button class="js-add-btn">+</button>
+  <button class="js-remove-btn">-</button>
+    </div>
+  <div class="dummy-cart">
+    <p class="js-item-num"></p>
+  </div>
+  </div>
+
+  <script>
+    const addBtn = document.querySelector('.js-add-btn');
+    const removeBtn = document.querySelector('.js-remove-btn');
+    const itemNum = document.querySelector('.js-item-num');
+
+
+    let num = 0;
+    // adding and removing cart items
+    function addToCart(calc) {
+      if(calc === '+'){
+        num += 1;
+      } else if(calc === '-' && num > 0) {
+        num -= 1;
+      }
+      itemNum.textContent =  num
+      return num;
+    }
+    
+     // handle show/hide
+    function itemToggle(){
+      if(num > 0){
+        itemNum.classList.add('active');
+      } else {
+        itemNum.classList.remove('active');
+      }
+    }
+
+    
+    addBtn.addEventListener('click', () => {
+      addToCart('+');
+     itemToggle();
+    })
+    removeBtn.addEventListener('click', () => {
+      addToCart('-');
+      itemToggle();
+    })
+    
+  </script>
+</body>
+</html>

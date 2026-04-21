@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11f</title>
+</head>
+<body>
+  
+  <script>
+    function stringSearch(stringi){
+    
+    for(let i = 0; i < stringi.length; i++){
+      const word = stringi[i];
+      if(word === 'search'){
+        console.log(i);
+        return;
+      }
+    }
+    console.log('-1')
+  }
+  stringSearch(['hello', 'world', 'search', 'good']);
+  stringSearch(['not', 'found']);
+  stringSearch(['hello', 'world', 'search', 'good', 'search']);
+
+
+   function findIndex(array, word){
+      for(let i = 0; i < array.length; i++){
+        const index = array[i];
+        if(index === word){
+          console.log(i);
+          return;
+        }
+      }
+      console.log(-1)
+    }
+    findIndex(['green', 'red', 'blue', 'red'], 'red');
+    findIndex(['green', 'red', 'blue', 'red'], 'yellow');
+  </script>
+</body>
+</html>

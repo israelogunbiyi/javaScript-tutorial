@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09-cart-quatity</title>
+</head>
+<body>
+  <button onclick="
+    displayCart.textContent = `Cart quantity: ${cartQuantity}`;
+    ">Show Quantity</button>
+
+  <button id="add-btn" onclick="
+    updateCartQuantity(1)
+  ">Add to Cart</button>
+
+  <button id="plus-2" onclick="
+   updateCartQuantity(2)
+  ">+2</button>
+
+  <button id="plus-2" onclick="
+   updateCartQuantity(-2)
+  ">-2</button>
+
+
+  <button id="plus-3" onclick="
+    updateCartQuantity(3)
+  ">+3</button>
+  <button id="plus-3" onclick="
+    updateCartQuantity(-3)
+  ">-3</button>
+
+  <button id="plus-3" onclick="
+    updateCartQuantity(4)
+  ">+4</button>
+
+  <button id="plus-3" onclick="
+    updateCartQuantity(5)
+  ">+5</button>
+
+  <button id="reset-btn" onclick="
+    cartQuantity = 0;
+    displayCart.textContent = `Cart was reset`;
+    displayCart.textContent = `Cart quantity: ${cartQuantity}`;
+  ">Reset Cart</button>
+
+  <button id="reset-btn" onclick="
+    updateCartQuantity(-1)
+  ">Remove from cart</button>
+  <p class="display-cart"></p>
+  <script>
+    const displayCart = document.querySelector('.display-cart');
+    let cartQuantity = 0;
+    function updateCartQuantity(change){
+      if(cartQuantity + change > 10){
+      alert('Cart is full');
+       return
+      } 
+      if (cartQuantity + change < 0){
+        alert('The cart is full');
+        return;
+      }
+        cartQuantity += change;
+        displayCart.textContent = `Cart quantity: ${cartQuantity}`;
+    }
+  </script>
+</body>
+</html>

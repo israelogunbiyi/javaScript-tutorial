@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>classList example</title>
+  <style>
+    button{
+      cursor: pointer;
+    }
+    .add-btn{
+      font-size: 15px;
+      font-family: arial;
+      background-color: rgb(255, 216, 20);
+      border: none;
+      width: 150px;
+      border-radius: 50px;
+      height: auto;
+      padding: 8px 15px;
+    }
+    .req-btn{
+      font-size: 15px;
+      font-family: arial;
+      font-weight: 600;
+      background-color: rgb(11, 11, 11);
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+    }
+    .req-btn.class-name{
+      background-color: rgb(230, 230, 230);
+      color: black;
+    }
+    .sch-btn, .game-btn{
+      font-size: 15px;
+      font-family: arial;
+      font-weight: 600;
+      background-color: rgb(230, 230, 230);
+      color: black;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+    }
+    .game-btn.class-name{
+      background-color: rgb(11, 11, 11);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <button class="add-btn">Add to cart</button>
+  <br><br>
+  <button class="btn req-btn">Request now</button>
+  <button class="sch-btn">Schedule for later</button>
+  <br><br>
+  <button class="btn game-btn">Gaming</button>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn');
+
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+      button.classList.toggle('class-name');
+      if(button.classList.contains('class-name')){
+        console.log(button);
+      }
+    }); 
+    });
+  </script>
+</body>
+</html>

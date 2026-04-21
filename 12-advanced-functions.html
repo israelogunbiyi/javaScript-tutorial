@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 - advanced functions</title>
+</head>
+<body>
+  <button onclick="" class="js-button">Click</button>
+  
+  <script>
+
+    // const button = document.querySelector('.js-button');
+    // button.addEventListener('click', () => {
+    //   console.log('Clicked!');
+    // });
+
+    // const eventListener = () => {
+    //   console.log('click')
+    // }
+
+    // button.addEventListener('click', eventListener);
+    // button.removeEventListener('click', eventListener); 
+    // function greeting(){
+    //   console.log('hello')
+    // }
+    // greeting();
+
+    /*const greeting = ()=>{
+      console.log('hello');
+    }
+    greeting();
+
+    const function1 = function(){
+      console.log('hello2');
+    }
+    console.log(function1);
+    console.log(typeof function1)
+
+    function1();
+
+    const object1 = {
+      num: 2,
+      fun: function(){
+        console.log('hello3');
+      }
+    };
+    object1.fun();
+
+    function display(param){
+      console.log(param);
+    }
+    display(2);
+
+    function run(param){
+      param()
+    }
+    run(function(){
+      console.log('hello4')
+    });*/
+
+    // setTimeout(function(){
+    //   console.log('timeout');
+    //   console.log('timeout2')
+    // }, 3000);
+
+    // console.log('next line');
+
+
+    // setInterval(function() {
+    //   console.log('interval')
+    // }, 3000);
+
+    // console.log('nextline');
+
+  // [
+  //   'make dinner',
+  //   'wash dishes',
+  //   'watch youtube'
+  // ].forEach((value, index) => {
+  //   if(value === 'wash dishes'){
+  //     return;
+  //   }
+  //   console.log(index);
+  //   console.log(value);
+  //   // console.log(index + ': ' + value)
+  // });
+
+
+  // const regularfunction = function(){
+  //   console.log('hello');
+  //   return 5
+  // }
+  // regularfunction()
+
+  // const arrowFunction = (param) => {
+  //   console.log('hello', param);
+  //   return 5
+  // }
+  // arrowFunction('israel');
+ 
+
+  // const oneParam = (param) => {
+  //   console.log(param + 1)
+  // }
+  // oneParam(2);
+
+  // const oneLine = () => 2 + 3;
+  // console.log(oneLine());
+
+  // const object2 = {
+  //   method:() => {
+      
+  //   },
+  //   method() {
+
+  //   }
+  // }
+
+    console.log([1,  -3, 5].filter((value, index) => {
+      // if(value >= 0){
+      //   return true;
+      // } else{
+      //   return false;
+      // }
+      return value >= 0;
+    }));
+
+    console.log([1, 1, 3].map((value) => {
+      return value * 2;
+    }));
+
+    console.log([1, 1, 3].map(value =>  value * 2));
+    
+  </script>
+</body>
+</html>

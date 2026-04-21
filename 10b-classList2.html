@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>classList example</title>
+  <style>
+    .btn{
+      font-size: 15px;
+      font-family: arial;
+      font-weight: 600;
+      background-color: rgb(230, 230, 230);
+      color: black;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+    }
+    .btn.class-name{
+      font-size: 15px;
+      font-family: arial;
+      font-weight: 600;
+      background-color: rgb(11, 11, 11);
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <button class="btn game-btn">Gaming</button>
+  <button class="btn music-btn">Music</button>
+  <button class="btn tech-btn">Tech</button>
+  <script>
+
+    // long version
+    // const gameBtn = document.querySelector('.game-btn');
+    // const musicBtn = document.querySelector('.music-btn');
+    // const techBtn = document.querySelector('.tech-btn');
+
+    // gameBtn.addEventListener('click', () => {
+    //   gameBtn.classList.add('class-name'); 
+    //   musicBtn.classList.remove('class-name');
+    //   techBtn.classList.remove('class-name');
+    // });
+
+    // musicBtn.addEventListener('click', () => {
+    //   musicBtn.classList.add('class-name'); 
+    //   gameBtn.classList.remove('class-name');
+    //   techBtn.classList.remove('class-name');
+    // });
+
+    // techBtn.addEventListener('click', () => {
+    //  techBtn.classList.add('class-name'); 
+    //   gameBtn.classList.remove('class-name');
+    //   musicBtn.classList.remove('class-name');
+    // });
+    
+    // short version using the forEach()
+    const buttonElems = document.querySelectorAll('.btn');
+
+  buttonElems.forEach(buttonElem => {
+  buttonElem.addEventListener('click', function () {
+
+    // Remove class from ALL s
+    buttonElems.forEach( buttonElem=> {
+      buttonElem.classList.remove('class-name');
+    });
+
+    // Add class to the clicked 
+    this.classList.add('class-name');
+  });
+});
+  </script>
+</body>
+</html>

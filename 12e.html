@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12e</title>
+</head>
+<body>
+  <button class="add-btn">Add</button>
+  <button class="remove-btn">Remove</button>
+  <script>
+
+    let isOriginal = true;
+    let message = 2;
+
+    setInterval(function () {
+
+      if (message === 0) {
+        document.title = "App";
+        return;
+      }
+
+      if (isOriginal) {
+        document.title = "App";
+      } else {
+        document.title = `(${message}) messages`;
+      }
+
+      isOriginal = !isOriginal;
+
+    }, 1000);
+
+    const addBtn = document.querySelector('.add-btn');
+    const removeBtn = document.querySelector('.remove-btn');
+
+    addBtn.addEventListener('click', () => {
+      message += 1;
+    });
+
+    removeBtn.addEventListener('click', () => {
+      if (message > 0) {
+        message -= 1;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12d</title>
+</head>
+<body>
+  <script>
+    let isOriginal = true;
+
+    setInterval(function () {
+      if (isOriginal) {
+        document.title = "App!";
+      } else {
+        document.title = "(2) messages";
+      }
+        isOriginal = !isOriginal;
+      }, 1000);
+  </script>
+</body>
+</html>

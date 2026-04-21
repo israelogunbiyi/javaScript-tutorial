@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12i</title>
+</head>
+<body>
+  <button class="hover">Hover</button>
+  <br><br>
+  <button class="download-btn">Download</button>
+  
+  <script>
+    const hover = document.querySelector('.hover');
+    hover.addEventListener('mouseenter', () => {
+      hover.style.backgroundColor = 'yellow'
+      hover.style.border = 'none'
+    });
+
+    hover.addEventListener('mouseleave', () => {
+      hover.style.backgroundColor = 'rgb(240, 240, 240)'
+    })
+
+    const download = document.querySelector('.download-btn');
+    let downloadTimeoutId;
+    download.addEventListener('click', () => {
+      download.textContent = 'Downloading...';
+
+      clearTimeout(downloadTimeoutId);
+
+       setTimeout(() => {
+       downloadTimeoutId = download.textContent = 'Download Complete';
+      }, 3000)
+    });
+
+
+    function delayedMessage() {
+      console.log('Hello');
+
+      setTimeout(() => {
+        console.log('World')
+      }, 2000)
+    }
+    delayedMessage()
+  </script>
+</body>
+</html>

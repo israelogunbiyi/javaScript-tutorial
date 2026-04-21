@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11g</title>
+</head>
+<body>
+  
+  <script>
+    let result = [];
+    // function removeEgg(foods){
+    //   for(let i = 0; i < foods.length; i++){
+    //     const food = foods[i];
+    //     if(food === 'egg'){
+    //       continue;
+    //     } else {
+    //       result.push(food);
+    //     }
+    //   }
+    //   console.log(result);
+    // }
+    // removeEgg(['egg', 'apple', 'egg', 'egg', 'ham']);
+
+
+  //   function removeEgg(foods) {
+  //   let result = [];
+  //   let eggsRemoved = 0;
+
+  //   for (let i = 0; i < foods.length; i++) {
+  //     const food = foods[i];
+
+  //     if (food === 'egg' && eggsRemoved < 2) {
+  //       eggsRemoved++;
+  //       continue;
+  //     }
+
+  //     result.push(food);
+  //   }
+
+  //   console.log(result);
+  // }
+
+  // removeEgg(['egg', 'apple', 'egg', 'egg', 'ham']);
+
+  function removeLastTwoEggs(foods) {
+  const reversedFoods = foods.slice().reverse(); // copy + reverse
+  let result = [];
+  let eggsRemoved = 0;
+
+  for (let i = 0; i < reversedFoods.length; i++) {
+    const food = reversedFoods[i];
+
+    if (food === 'egg' && eggsRemoved < 2) {
+      eggsRemoved++;
+      continue;
+    }
+
+    result.push(food);
+  }
+
+  console.log(result.reverse());
+}
+
+removeLastTwoEggs(['egg', 'apple', 'egg', 'egg', 'ham']);
+  </script>
+</body>
+</html>

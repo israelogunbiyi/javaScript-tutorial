@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM projects</title>
+</head>
+
+<body>
+  <p>YouTube Subscribe Button</p>
+  <button class="js-subscribe-button" onclick="
+    subscribe()
+  ">
+    Subscribe
+  </button>
+
+  <p>Amazon Shipping Calculator</p>
+  <input type="text" name="" id="" placeholder="Cost of order" 
+   class="js-inputNum" onkeydown="
+  //  handleInputKeydown(event)
+   ">
+  <button class="js-calculateBtn" onclick="
+
+  ">Calculate</button>
+  <p class="js-result"></p>
+  
+  <script>
+    function subscribe(){
+      const buttonElement = document.querySelector('.js-subscribe-button');
+
+      if(buttonElement.innerText === 'Subscribe'){
+        buttonElement.innerHTML = 'Subscribed';
+      } else {
+        buttonElement.innerHTML = 'Subscribe';
+      }
+    }
+
+    const inputElement = document.querySelector('.js-inputNum');
+    const result = document.querySelector('.js-result');
+    const calculateBtn = document.querySelector('.js-calculateBtn');
+
+    // function handleInputKeydown(event){
+    //   if(event.key === 'Enter'){
+    //     calculateTotal()
+    //   }
+    // }
+
+    //  function calculateTotal(){
+    //   inputNum = Number(inputElement.value);
+    //   if (inputNum < 40) {  
+    //   inputNum += 10;
+    //   } 
+    //   result.textContent = `$${inputNum}`;
+    // }
+
+    calculateBtn.addEventListener('click', calculate);
+    inputElement.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        calculate();
+      }
+  });
+
+     function calculate() {
+    let inputNum = Number(inputElement.value);
+
+    if (inputNum < 40) {
+      inputNum += 10;
+    }
+
+    result.textContent = `$${inputNum}`;
+  }
+
+  // calculateBtn.onclick = calculate;
+
+  // inputElement.addEventListener('keydown', (event) => {
+  //   if (event.key === 'Enter') {
+  //     calculate();
+  //   }
+  // });
+
+
+  </script>
+</body>
+</html>

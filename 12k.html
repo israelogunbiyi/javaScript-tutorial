@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12k</title>
+</head>
+<body>
+  <button class="start">Start Timer</button>
+  <span class="seconds-reading">0</span>
+  <button class="stop">Stop Timer</button>
+  <button class="reset">Reset Timer</button>
+
+  <script>
+    const startBtn = document.querySelector('.start');
+    const secondsPrint = document.querySelector('.seconds-reading');
+    const stopBtn = document.querySelector('.stop');
+    const resetBtn = document.querySelector('.reset');
+
+    let timer = JSON.parse(localStorage.getItem('timer')) || 0
+    let clearTimer;
+    startBtn.addEventListener('click', () => {
+      clearTimer = setInterval(() => {
+        timer++
+
+        secondsPrint.textContent = timer;
+      }, 1000)
+
+      saveToLocal()
+    });
+    
+    stopBtn.addEventListener('click', () => {
+      clearInterval(clearTimer);
+
+      saveToLocal();
+    })
+
+    resetBtn.addEventListener('click', () => {
+      timer = 0;
+      secondsPrint.textContent = timer;
+
+      saveToLocal();
+    })
+
+    function saveToLocal() {
+      localStorage.setItem('timer', JSON.stringify(timer));
+    };
+
+    let countDown = 5;
+    let clearCountdown; 
+
+    clearCountdown = setInterval(() => {
+      console.log(countDown);
+      countDown -= 1;
+      if(countDown === 0){
+        countDown = 'Time is up!';
+        console.log(countDown);
+        clearInterval(clearCountdown);
+      }
+      
+    }, 1000);
+  </script>
+</body>
+</html>

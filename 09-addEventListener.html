@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09-addEventListener projects</title>
+
+  <style>
+  .js-toggle-color{
+    background-color: rgb(0, 0, 0);
+    padding: 10px 10px;
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s opacity 0.3s ease;
+  }
+  .js-toggle-color.active{
+    background-color: rgb(106, 106, 106);
+  }
+  .js-hover-color{
+    opacity: 0.4;
+  }
+  .showCase.active{
+    background-color: blue;
+    color: white;
+    text-align: center;
+    width: 24px;
+  }
+  .hover-btn{
+    border: none;
+    padding: 10px 10px;
+    background-color: rgb(228, 0, 0);
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+  }
+  .hover-color{
+    background-color: rgb(244, 244, 244);
+    color: black;
+  }
+
+  .subscribe-btn{
+      border: none;
+      background-color: black;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 30px;
+    }
+    .is-subscribed{
+      background-color: rgb(240, 240, 240);
+      color: black;
+    }
+  
+</style>
+</head>
+<body>
+  <button class="subscribe-btn js-subscribe-btn">Subscribe</button>
+  <br><br>
+
+  <!-- input + Button -->
+   <input type="text" name="" id="" class="js-inputElem">
+   <button class="js-submit">Submit</button>
+   <p class="showCase"></p>
+   <br><br>
+
+   <!-- Hover effects -->
+    <button class="hover-btn">Hover Me</button>
+    <br><br>
+
+    <button class="add-five-btn">Add 5</button>
+    <button class="add-ten-btn">Add 10</button>
+    <button class="add-twenty-btn">Add 20</button>
+    <p class="result-btn"></p>
+    <br><br>
+
+    <input type="text" name="" id="" class="text-name">
+    <p class="paragraph-show"></p>
+    <br><br>
+    <button class="js-toggle-color">Toggle Color</button>
+
+  <script>
+    const subscribeElem = document.querySelector('.js-subscribe-btn');
+
+    const inputElem = document.querySelector('.js-inputElem');
+    const submitBtn = document.querySelector('.js-submit');
+    const showResult = document.querySelector('.showCase');
+    const changeColor = document.querySelector('.hover-btn');
+
+    const addFiveBtn = document.querySelector('.add-five-btn');
+    const addTenBtn = document.querySelector('.add-ten-btn');
+    const addTwentyBtn = document.querySelector('.add-twenty-btn');
+    const result = document.querySelector('.result-btn');
+
+     const textInput = document.querySelector('.text-name');
+    const paragragh = document.querySelector('.paragraph-show');
+
+    const toggleColor  = document.querySelector('.js-toggle-color');
+
+    //  Toggle Color
+    toggleColor.addEventListener('click', () => {
+      toggleColor.classList.toggle('active');
+    });
+    toggleColor.addEventListener('mouseover', () => {
+      toggleColor.classList.add('js-hover-color');
+    });
+    toggleColor.addEventListener('mouseleave', () => {
+      toggleColor.classList.remove('js-hover-color');
+    })
+
+    // toggleColor.addEventListener('mouseenter', () => {
+    //   toggleColor.classList.add('hover');
+    // });
+
+    // toggleColor.addEventListener('mouseleave', () => {
+    //   toggleColor.classList.remove('hover');
+    // });
+
+
+    
+
+    // subscribeElem.addEventListener('click', () =>{
+    //   if (subscribeElem.innerHTML === 'Subscribe') {
+    //     subscribeElem.innerHTML = 'Subscribed'
+    //   } else {
+    //     subscribeElem.innerHTML = 'Subscribe'
+    //   }
+    //   console.log('button clicked')
+
+    //   subscribeElem.style.backgroundColor = 'red';
+    //   subscribeElem.style.border = 'none'
+    // });
+
+      // Subscribe Element
+      subscribeElem.addEventListener('click', () => {
+      subscribeElem.classList.toggle('active');
+      if(subscribeElem.classList.contains('active')) {
+        subscribeElem.textContent = 'Subscribed';
+        subscribeElem.classList.add('is-subscribed');
+      } else {
+        subscribeElem.textContent = 'Subscribe';
+        subscribeElem.classList.remove('is-subscribed');
+        }
+    })
+
+    // input and submit
+    submitBtn.addEventListener('click', () => {
+      displayLogic()
+      showResultToggle()
+    })
+    inputElem.addEventListener('keydown', (event) => {
+      if(event.key === 'Enter') {
+        displayLogic()
+        showResultToggle()
+      }
+    });
+
+    function displayLogic() {
+      let inputValue = inputElem.value;
+      showResult.textContent = inputValue;
+      inputValue.value = ''
+      showResult.style.backgroundColor = 'blue'
+      showResult.style.width = '24px'
+    }
+    function showResultToggle(){
+      showResult.classList.toggle('active');
+    }
+
+    // Hovering with mouseenter and mouseleave
+    changeColor.addEventListener('mouseover', () => {
+      changeColor.classList.add('hover-color');
+    });
+
+    changeColor.addEventListener('mouseleave', () => {
+      changeColor.classList.remove('hover-color');
+    });
+
+    // addition of values: 5, 10, 20
+    addFiveBtn.addEventListener('click', () => updateTotal(5))
+    addTenBtn.addEventListener('click', () => updateTotal(10))
+    addTwentyBtn.addEventListener('click', () => updateTotal(20))
+    function updateTotal(num){
+      result.textContent = `${num} added`;
+    }
+
+    // text input and key monitoring
+    textInput.addEventListener('keydown', (even) => {
+      if(event.key === 'Enter'){
+        paragragh.textContent = ` Enter pressed ${event.key}!`
+      } else if(event.key === 'Escape'){
+       paragragh.textContent = '';
+      } else{
+        paragragh.textContent = ` You pressed ${event.key}`
+      }
+    })
+  </script>
+</body>
+</html>

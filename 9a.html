@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9a</title>
+</head>
+<body>
+  <button class="nine-hay">9a</button>
+  <button class="nine-bee">9b</button>
+  <br><br>
+
+  <button class="heads-btn">heads</button>
+  <button class="tails-btn">tails</button>
+  <p class="result"></p>
+  <br><br>
+
+  <input type="text" name="" id="" class="input-name">
+  <button class="submit-btn">Submit</button>
+  <p class="name-display"></p>
+  
+  <br><br>
+
+  <p>Amazon Shipping Calculator</p>
+  <input type="text" name="" id="" placeholder="Cost of order" 
+   class="js-inputNum">
+  <button class="js-calculateBtn">Calculate</button>
+  <p class="js-result"></p>
+  <br><br>
+
+  <input class="input-key" type="text">
+  <p class="output-key"></p>
+
+
+  <script>
+    const nineA = document.querySelector('.nine-hay');
+    const nineBee = document.querySelector('.nine-bee');
+
+    const headBtn = document.querySelector('.heads-btn');
+    const tailsBtn = document.querySelector('.tails-btn');
+    const resultShow = document.querySelector('.result');
+
+    const inputName = document.querySelector('.input-name');
+    const submitBtn = document.querySelector('.submit-btn');   
+    const nameDisplay = document.querySelector('.name-display') 
+
+    console.log(nineA);
+
+    // toggling 9b
+    nineBee.addEventListener('click', () => {
+      nineBee.classList.toggle('active');
+      if(nineBee.classList.contains('active')) {
+        nineBee.textContent = '9b done!';
+      } else {
+        nineBee.textContent = '9b';
+      }
+    });
+
+    // heads and tails
+    function headsTails (guess) {
+      if(guess === 'heads'){
+        resultShow.textContent = `You chose: heads`;
+      } else  if(guess === 'tails') {
+        resultShow.textContent = `You chose: tails`;
+      }
+    }
+    // passing in the arguments
+    headBtn.addEventListener('click', () => headsTails('heads'));
+    tailsBtn.addEventListener('click', () => headsTails('tails'));
+
+
+    // input name and displaying result
+    function nameInput() {
+      let name = inputName.value;
+      nameDisplay.textContent = `Your name is: ${name}`;
+    }
+
+    submitBtn.addEventListener('click', nameInput);
+    inputName.addEventListener('keydown', (event) => {
+      let key = event.key;
+      if(key === 'Enter') {
+        nameInput();
+      }
+    });
+
+
+    const inputElement = document.querySelector('.js-inputNum');
+    const result = document.querySelector('.js-result');
+    const calculateBtn = document.querySelector('.js-calculateBtn');
+
+
+    // Amazon shipping calculator
+    calculateBtn.addEventListener('click', calculate);
+    inputElement.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        calculate();
+      }
+  });
+
+     function calculate() {
+    let inputNum = Number(Math.round(inputElement.value));
+
+    if (inputNum < 40) {
+      inputNum += 10;
+    }
+
+    result.textContent = `$${inputNum}`;
+  }
+
+
+  // keyup effect
+  const inputKey = document.querySelector('.input-key');
+  const outputKey = document.querySelector('.output-key');
+
+  // inputKey.addEventListener('keyup', (event) => {
+  //   outputKey.textContent += event.key
+  // })
+
+
+  // this ignores special keys like enter and backspace
+  inputKey.addEventListener('keyup', (event) => {
+    if (event.key.length === 1) {
+      outputKey.textContent += event.key;
+    }
+  });
+
+  </script>
+</body>
+</html>
